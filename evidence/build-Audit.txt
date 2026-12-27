@@ -1,0 +1,711 @@
+@[reducible] def P10.Y : Type :=
+YoungDiagram
+P10.Y : Type
+'P10.Y' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def P10.Cell : Type :=
+ℕ × ℕ
+P10.Cell : Type
+'P10.Cell' does not depend on any axioms
+@[reducible] def P10.Duo : Type :=
+Bool → YoungDiagram
+P10.Duo : Type
+'P10.Duo' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.d : P10.Y → ℕ :=
+fun X => (YoungDiagram.rowLens X).toFinset.card
+P10.d (X : P10.Y) : ℕ
+'P10.d' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.mass : P10.Duo → ℕ :=
+fun x => (x false).cells.card + (x true).cells.card
+P10.mass (x : P10.Duo) : ℕ
+'P10.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.rank : P10.Duo → ℕ :=
+fun x => P10.d (x false) + P10.d (x true)
+P10.rank (x : P10.Duo) : ℕ
+'P10.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.rho : ℕ → ℕ :=
+fun q => (4 * q + 1).sqrt - 1
+P10.rho (q : ℕ) : ℕ
+'P10.rho' does not depend on any axioms
+def P10.valid : ℕ → P10.Duo → Prop :=
+fun q x => P10.mass x = q ∧ P10.rank x = P10.rho q
+P10.valid (q : ℕ) (x : P10.Duo) : Prop
+'P10.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def P10.V : ℕ → Type :=
+fun q => { x // P10.valid q x }
+P10.V (q : ℕ) : Type
+'P10.V' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.dist : YoungDiagram → YoungDiagram → ℕ :=
+fun X Y => (X.cells \ Y.cells).card + (Y.cells \ X.cells).card
+P10.dist (X Y : YoungDiagram) : ℕ
+'P10.dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.adj : P10.Duo → P10.Duo → Prop :=
+fun x y => P10.dist (x false) (y false) + P10.dist (x true) (y true) = 2
+P10.adj (x y : P10.Duo) : Prop
+'P10.adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.Iso : ℕ → ℕ → Prop :=
+fun q r => ∃ f, ∀ (x y : P10.V q), P10.adj ↑x ↑y ↔ P10.adj ↑(f x) ↑(f y)
+P10.Iso (q r : ℕ) : Prop
+'P10.Iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def P10.Arcs : ℕ → Type :=
+fun q => { p // P10.adj ↑p.1 ↑p.2 }
+P10.Arcs (q : ℕ) : Type
+'P10.Arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.edges : ℕ → ℕ :=
+fun q => Nat.card (P10.Arcs q) / 2
+P10.edges (q : ℕ) : ℕ
+'P10.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.Conjecture61 : Prop :=
+(∀ (h k l : ℕ), h + 2 ≤ k → h + 2 ≤ l → P10.Iso (k ^ 2 + h) (l ^ 2 + h)) ∧
+  (∀ (h k l : ℕ), h + 1 ≤ k → h + 1 ≤ l → P10.Iso (k * (k + 1) + h) (l * (l + 1) + h)) ∧
+    (∀ (h : ℕ), P10.edges ((h + 1) ^ 2 + h) = P10.edges ((h + 2) ^ 2 + h) + (2 * h ^ 2 + h + 1)) ∧
+      ∀ (h : ℕ), 1 ≤ h → P10.edges (h * (h + 1) + h) = P10.edges ((h + 1) * (h + 2) + h) + (4 * h ^ 2 + 2 - 2 * h)
+P10.Conjecture61 : Prop
+'P10.Conjecture61' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.tips : P10.Y → Finset P10.Cell :=
+fun X => {p ∈ X.cells | (p.1, p.2 + 1) ∉ X ∧ (p.1 + 1, p.2) ∉ X}
+P10.tips (X : P10.Y) : Finset P10.Cell
+'P10.tips' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.mem_tips {X : P10.Y} {i j : ℕ} : (i, j) ∈ P10.tips X ↔ (i, j) ∈ X ∧ (i, j + 1) ∉ X ∧ (i + 1, j) ∉ X
+'P10.mem_tips' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.tip_row {X : P10.Y} {i j l : ℕ} (h : (i, j) ∈ P10.tips X) (g : (i, l) ∈ P10.tips X) : j = l
+'P10.tip_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.tip_col {X : P10.Y} {i j l : ℕ} (h : (i, j) ∈ P10.tips X) (g : (l, j) ∈ P10.tips X) : i = l
+'P10.tip_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.tip_trans {X : P10.Y} {i j : ℕ} : (j, i) ∈ P10.tips (YoungDiagram.transpose X) ↔ (i, j) ∈ P10.tips X
+'P10.tip_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.tips_card (X : P10.Y) : (P10.tips X).card = P10.d X
+'P10.tips_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.d_transpose (X : P10.Y) : P10.d (YoungDiagram.transpose X) = P10.d X
+'P10.d_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.cell_row_lt {X : P10.Y} {i j : ℕ} (h : (i, j) ∈ X) : i < X.cells.card
+'P10.cell_row_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.cell_col_lt {X : P10.Y} {i j : ℕ} (h : (i, j) ∈ X) : j < X.cells.card
+'P10.cell_col_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.code : ℕ → P10.Cell → ℕ :=
+fun r z => if z.1 < r then z.1 else r + z.2
+P10.code (r : ℕ) (z : P10.Cell) : ℕ
+'P10.code' does not depend on any axioms
+P10.code_inj (X : P10.Y) (r : ℕ) : Set.InjOn (P10.code r) ↑(P10.tips X)
+'P10.code_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.code_subset {X : P10.Y} {r c : ℕ} (gap : (r, c) ∉ X) : Finset.image (P10.code r) (P10.tips X) ⊆ Finset.range (r + c)
+'P10.code_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.missing {X : P10.Y} {r c : ℕ} (gap : (r, c) ∉ X) : P10.d X ≤ r + c
+'P10.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.tight_tip {X : P10.Y} {i r c : ℕ} (gap : (r, c) ∉ X) (he : P10.d X = r + c) (hi : i < r) : ∃ j, (i, j) ∈ P10.tips X
+'P10.tight_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.tight_strict {X : P10.Y} {i r c : ℕ} (gap : (r, c) ∉ X) (he : P10.d X = r + c) (hi : i < r) :
+  YoungDiagram.rowLen X (i + 1) < YoungDiagram.rowLen X i
+'P10.tight_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.tri : ℕ → ℕ :=
+fun x => Nat.brecOn x P10.tri._f
+P10.tri : ℕ → ℕ
+'P10.tri' does not depend on any axioms
+P10.tri_succ (n : ℕ) : P10.tri (n + 1) = P10.tri n + (n + 1)
+'P10.tri_succ' does not depend on any axioms
+P10.tri_twice (s : ℕ) : 2 * P10.tri s = s * (s + 1)
+'P10.tri_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.stairs : ℕ → P10.Y :=
+fun s => { cells := {p ∈ Finset.range s ×ˢ Finset.range s | p.1 + p.2 < s}, isLowerSet := ⋯ }
+P10.stairs (s : ℕ) : P10.Y
+'P10.stairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.mem_stairs {i j s : ℕ} : (i, j) ∈ P10.stairs s ↔ i + j < s
+'P10.mem_stairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.tip_stairs {i j s : ℕ} : (i, j) ∈ P10.tips (P10.stairs s) ↔ i + j + 1 = s
+'P10.tip_stairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.d_stairs (s : ℕ) : P10.d (P10.stairs s) = s
+'P10.d_stairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.card_stairs (s : ℕ) : (P10.stairs s).cells.card = P10.tri s
+'P10.card_stairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.below_mem {i j : ℕ} {X : P10.Y} (h : i + j < P10.d X) : (i, j) ∈ X
+'P10.below_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.stairs_le (X : P10.Y) : P10.stairs (P10.d X) ≤ X
+'P10.stairs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.weight_lower (X : P10.Y) : P10.tri (P10.d X) ≤ X.cells.card
+'P10.weight_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.min_eq {X : P10.Y} (h : X.cells.card = P10.tri (P10.d X)) : X = P10.stairs (P10.d X)
+'P10.min_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.has_gap {X : P10.Y} (h : X.cells.card ≤ P10.tri (P10.d X) + P10.d X) : ∃ r c, P10.d X = r + c ∧ (r, c) ∉ X
+'P10.has_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.pair_bound (a b : ℕ) : (a + b + 1) ^ 2 ≤ 4 * (P10.tri a + P10.tri b) + 1
+'P10.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.rho_lower (q : ℕ) : (P10.rho q + 1) ^ 2 ≤ 4 * q + 1
+'P10.rho_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.rho_upper (q : ℕ) : 4 * q + 1 < (P10.rho q + 2) ^ 2
+'P10.rho_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.next_bound {q a b : ℕ} (h : a + b = P10.rho q + 1) : q < P10.tri a + P10.tri b
+'P10.next_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.rank_le (x : P10.Duo) : P10.rank x ≤ P10.rho (P10.mass x)
+'P10.rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.valid_bound {q : ℕ} {x : P10.Duo} (h : P10.valid q x) (b : Bool) :
+  (x b).cells.card ≤ P10.tri (P10.d (x b)) + P10.d (x b)
+'P10.valid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.Rep : ℕ → P10.Y → P10.Y → P10.Y → Prop :=
+fun s P Q X => ∀ (i j : ℕ), (i, j) ∈ X ↔ i + j < s ∨ s ≤ i + j ∧ ((i, i + j - s) ∈ P ∨ (j, i + j - s) ∈ Q)
+P10.Rep (s : ℕ) (P Q X : P10.Y) : Prop
+'P10.Rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Rep.swap {s : ℕ} {P Q X : P10.Y} (f : P10.Rep s P Q X) : P10.Rep s Q P (YoungDiagram.transpose X)
+'P10.Rep.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Rep.gap {s r c : ℕ} {P Q X : P10.Y} (f : P10.Rep s P Q X) (eq : r + c = s) (p : P.cells.card ≤ r)
+  (q : Q.cells.card ≤ c) : (r, c) ∉ X
+'P10.Rep.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Rep.side {s r c i j : ℕ} {P Q X : P10.Y} (f : P10.Rep s P Q X) (eq : r + c = s) (gap : (r, c) ∉ X)
+  (h : (i, j) ∈ P) : i < r
+'P10.Rep.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Rep.read_top {s r c i j : ℕ} {P Q X : P10.Y} (f : P10.Rep s P Q X) (eq : r + c = s) (gap : (r, c) ∉ X)
+  (hi : i < r) : (i, s - i + j) ∈ X ↔ (i, j) ∈ P
+'P10.Rep.read_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Rep.read_le {s : ℕ} {P Q A B X Z : P10.Y} (f : P10.Rep s P Q X) (g : P10.Rep s A B Z)
+  (cap : A.cells.card + B.cells.card ≤ s) (le : X ≤ Z) : P ≤ A
+'P10.Rep.read_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Rep.mono {s : ℕ} {P Q A B X Z : P10.Y} (f : P10.Rep s P Q X) (g : P10.Rep s A B Z) (p : P ≤ A) (q : Q ≤ B) : X ≤ Z
+'P10.Rep.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Rep.le_iff {s : ℕ} {P Q A B X Z : P10.Y} (f : P10.Rep s P Q X) (g : P10.Rep s A B Z)
+  (cap : A.cells.card + B.cells.card ≤ s) : X ≤ Z ↔ P ≤ A ∧ Q ≤ B
+'P10.Rep.le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Rep.unique {s : ℕ} {P Q X Z : P10.Y} (f : P10.Rep s P Q X) (g : P10.Rep s P Q Z) : X = Z
+'P10.Rep.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.shift : ℕ → P10.Cell → P10.Cell :=
+fun s z => (z.1, s - z.1 + z.2)
+P10.shift (s : ℕ) (z : P10.Cell) : P10.Cell
+'P10.shift' does not depend on any axioms
+P10.shift_inj (s : ℕ) : Function.Injective (P10.shift s)
+'P10.shift_inj' depends on axioms: [propext]
+def P10.top : ℕ → P10.Y → Finset P10.Cell :=
+fun s P => Finset.image (P10.shift s) P.cells
+P10.top (s : ℕ) (P : P10.Y) : Finset P10.Cell
+'P10.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.top_card (s : ℕ) (P : P10.Y) : (P10.top s P).card = P.cells.card
+'P10.top_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.top_mem {s i j : ℕ} {P : P10.Y} (hp : ∀ (i j : ℕ), (i, j) ∈ P → i < s) :
+  (i, j) ∈ P10.top s P ↔ s ≤ i + j ∧ (i, i + j - s) ∈ P
+'P10.top_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.leftArm : ℕ → P10.Y → Finset (ℕ × ℕ) :=
+fun s Q => Finset.image Prod.swap (P10.top s Q)
+P10.leftArm (s : ℕ) (Q : P10.Y) : Finset (ℕ × ℕ)
+'P10.leftArm' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.left_card (s : ℕ) (Q : P10.Y) : (P10.leftArm s Q).card = Q.cells.card
+'P10.left_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.left_mem {s i j : ℕ} {Q : P10.Y} (hq : ∀ (i j : ℕ), (i, j) ∈ Q → i < s) :
+  (i, j) ∈ P10.leftArm s Q ↔ s ≤ i + j ∧ (j, i + j - s) ∈ Q
+'P10.left_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.glued : ℕ → P10.Y → P10.Y → Finset (ℕ × ℕ) :=
+fun s P Q => (P10.stairs s).cells ∪ (P10.top s P ∪ P10.leftArm s Q)
+P10.glued (s : ℕ) (P Q : P10.Y) : Finset (ℕ × ℕ)
+'P10.glued' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.glued_mem {s i j : ℕ} {P Q : P10.Y} (hp : ∀ (i j : ℕ), (i, j) ∈ P → i < s) (hq : ∀ (i j : ℕ), (i, j) ∈ Q → i < s) :
+  (i, j) ∈ P10.glued s P Q ↔ i + j < s ∨ s ≤ i + j ∧ ((i, i + j - s) ∈ P ∨ (j, i + j - s) ∈ Q)
+'P10.glued_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Rep.weight {s r c : ℕ} {P Q X : P10.Y} (f : P10.Rep s P Q X) (eq : r + c = s) (gap : (r, c) ∉ X) :
+  X.cells.card = P10.tri s + (P.cells.card + Q.cells.card)
+'P10.Rep.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.Fits : P10.Y → Prop :=
+fun X => X.cells.card ≤ P10.tri (P10.d X) + P10.d X
+P10.Fits (X : P10.Y) : Prop
+'P10.Fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.Small : ℕ → P10.Y → P10.Y → Prop :=
+fun s P Q => P.cells.card + Q.cells.card ≤ s
+P10.Small (s : ℕ) (P Q : P10.Y) : Prop
+'P10.Small' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.row_step {r c : ℕ} {X : P10.Y} (gap : (r, c) ∉ X) (he : P10.d X = r + c) {a b : ℕ} (hab : a ≤ b) (hb : b < r) :
+  YoungDiagram.rowLen X b + b ≤ YoungDiagram.rowLen X a + a
+'P10.row_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.trimmed : P10.Y → ℕ → ℕ → Finset (ℕ × ℕ) :=
+fun X r s => {p ∈ Finset.range r ×ˢ Finset.range X.cells.card | (p.1, s - p.1 + p.2) ∈ X}
+P10.trimmed (X : P10.Y) (r s : ℕ) : Finset (ℕ × ℕ)
+'P10.trimmed' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.trimmed_mem {s r i j : ℕ} {X : P10.Y} : (i, j) ∈ P10.trimmed X r s ↔ i < r ∧ (i, s - i + j) ∈ X
+'P10.trimmed_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.readArm : (X : P10.Y) → (r c : ℕ) → (r, c) ∉ X → P10.d X = r + c → P10.Y :=
+fun X r c gap he => { cells := P10.trimmed X r (P10.d X), isLowerSet := ⋯ }
+P10.readArm (X : P10.Y) (r c : ℕ) (gap : (r, c) ∉ X) (he : P10.d X = r + c) : P10.Y
+'P10.readArm' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.readArm_mem {r c i j : ℕ} {X : P10.Y} {gap : (r, c) ∉ X} {he : P10.d X = r + c} :
+  (i, j) ∈ P10.readArm X r c gap he ↔ i < r ∧ (i, P10.d X - i + j) ∈ X
+'P10.readArm_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.encode (X : P10.Y) (h : P10.Fits X) : ∃ P Q, P10.Small (P10.d X) P Q ∧ P10.Rep (P10.d X) P Q X
+'P10.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Small.rows {s : ℕ} {P Q : P10.Y} (h : P10.Small s P Q) :
+  (∀ (i j : ℕ), (i, j) ∈ P → i < s) ∧ ∀ (i j : ℕ), (i, j) ∈ Q → i < s
+'P10.Small.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.make : (s : ℕ) → (P Q : P10.Y) → P10.Small s P Q → P10.Y :=
+fun s P Q h => { cells := P10.glued s P Q, isLowerSet := ⋯ }
+P10.make (s : ℕ) (P Q : P10.Y) (h : P10.Small s P Q) : P10.Y
+'P10.make' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.make_rep {s : ℕ} {P Q : P10.Y} (h : P10.Small s P Q) : P10.Rep s P Q (P10.make s P Q h)
+'P10.make_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Rep.card {s : ℕ} {P Q X : P10.Y} (f : P10.Rep s P Q X) (h : P10.Small s P Q) :
+  X.cells.card = P10.tri s + (P.cells.card + Q.cells.card)
+'P10.Rep.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Rep.top_tip {s r c i : ℕ} {P Q X : P10.Y} (f : P10.Rep s P Q X) (eq : r + c = s) (bound : Q.cells.card ≤ c)
+  (hi : i < r) : ∃ j, c ≤ j ∧ (i, j) ∈ P10.tips X
+'P10.Rep.top_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Rep.degree {s : ℕ} {P Q X : P10.Y} (f : P10.Rep s P Q X) (h : P10.Small s P Q) : P10.d X = s
+'P10.Rep.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Rep.fits {s : ℕ} {P Q X : P10.Y} (f : P10.Rep s P Q X) (h : P10.Small s P Q) : P10.Fits X
+'P10.Rep.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.Rise : P10.Y → P10.Y → Prop :=
+fun X Z => ∃ P Q, P10.Small (P10.d X) P Q ∧ P10.Rep (P10.d X) P Q X ∧ P10.Rep (P10.d X + 1) P Q Z
+P10.Rise (X Z : P10.Y) : Prop
+'P10.Rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.exists_rise {X : P10.Y} (h : P10.Fits X) : ∃ Z, P10.Rise X Z
+'P10.exists_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.exists_fall {Z : P10.Y} (h : Z.cells.card < P10.tri (P10.d Z) + P10.d Z) : ∃ X, P10.Rise X Z
+'P10.exists_fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Rise.src {X Z : P10.Y} (f : P10.Rise X Z) : P10.Fits X
+'P10.Rise.src' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Rise.dst {X Z : P10.Y} (f : P10.Rise X Z) : P10.d Z = P10.d X + 1
+'P10.Rise.dst' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Rise.wt {X Z : P10.Y} (f : P10.Rise X Z) : Z.cells.card = X.cells.card + (P10.d X + 1)
+'P10.Rise.wt' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Rise.cmp {X Z W U : P10.Y} (f : P10.Rise X Z) (g : P10.Rise W U) (eq : P10.d X = P10.d W) : X ≤ W ↔ Z ≤ U
+'P10.Rise.cmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Rise.eq_iff {X Z W U : P10.Y} (f : P10.Rise X Z) (g : P10.Rise W U) : X = W ↔ Z = U
+'P10.Rise.eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.nextQ : ℕ → ℕ :=
+fun q => q + P10.rho q + 2
+P10.nextQ (q : ℕ) : ℕ
+'P10.nextQ' does not depend on any axioms
+P10.next_strict (q : ℕ) : 4 * (P10.nextQ q + 1) + 1 < (P10.rho q + 4) ^ 2
+'P10.next_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.rho_next (q : ℕ) : P10.rho (P10.nextQ q) = P10.rho q + 2
+'P10.rho_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.Good : ℕ → P10.Duo → Prop :=
+fun q x => P10.mass x ≤ q ∧ P10.rank x = P10.rho q
+P10.Good (q : ℕ) (x : P10.Duo) : Prop
+'P10.Good' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.good_bounds {x : P10.Duo} {q : ℕ} (g : P10.Good q x) (b : Bool) : P10.Fits (x b)
+'P10.good_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.strict_next_bound {q a b : ℕ} (eq : a + b = P10.rho (P10.nextQ q) + 1) : P10.nextQ q + 1 < P10.tri a + P10.tri b
+'P10.strict_next_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.strict_next {x : P10.Duo} {q : ℕ} (g : P10.Good (P10.nextQ q) x) (b : Bool) :
+  (x b).cells.card < P10.tri (P10.d (x b)) + P10.d (x b)
+'P10.strict_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.Raises : P10.Duo → P10.Duo → Prop :=
+fun x y => ∀ (b : Bool), P10.Rise (x b) (y b)
+P10.Raises (x y : P10.Duo) : Prop
+'P10.Raises' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Good.up {x : P10.Duo} {q : ℕ} (g : P10.Good q x) : ∃ z, P10.Raises x z
+'P10.Good.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Good.down {z : P10.Duo} {q : ℕ} (g : P10.Good (P10.nextQ q) z) : ∃ x, P10.Raises x z
+'P10.Good.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Raises.rk {x z : P10.Duo} (f : P10.Raises x z) : P10.rank z = P10.rank x + 2
+'P10.Raises.rk' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Raises.wt {x z : P10.Duo} (f : P10.Raises x z) : P10.mass z = P10.mass x + P10.rank x + 2
+'P10.Raises.wt' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Raises.valid_iff {x z : P10.Duo} (f : P10.Raises x z) (q : ℕ) : P10.valid q x ↔ P10.valid (P10.nextQ q) z
+'P10.Raises.valid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Raises.eq_iff {x y z w : P10.Duo} (f : P10.Raises x z) (g : P10.Raises y w) : x = y ↔ z = w
+'P10.Raises.eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.same_profile {x y : P10.Duo} (le : x ≤ y) (hm : P10.mass y = P10.mass x + 1) (hr : P10.rank x = P10.rank y)
+  (b : Bool) : P10.d (x b) = P10.d (y b)
+'P10.same_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Raises.inc {x y z w : P10.Duo} (f : P10.Raises x z) (g : P10.Raises y w) (le : x ≤ y)
+  (hm : P10.mass y = P10.mass x + 1) (hr : P10.rank x = P10.rank y) : z ≤ w
+'P10.Raises.inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Raises.dec {x y z w : P10.Duo} (f : P10.Raises x z) (g : P10.Raises y w) (le : z ≤ w)
+  (hm : P10.mass w = P10.mass z + 1) (hr : P10.rank z = P10.rank w) : x ≤ y
+'P10.Raises.dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.Regular : ℕ → P10.Duo → P10.Duo → Prop :=
+fun q x y => x ≠ y ∧ ∃ w, P10.mass w + 1 = q ∧ P10.rank w = P10.rho q ∧ w ≤ x ∧ w ≤ y
+P10.Regular (q : ℕ) (x y : P10.Duo) : Prop
+'P10.Regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Raises.regular {x y z w : P10.Duo} {q : ℕ} (f : P10.Raises x z) (g : P10.Raises y w) (hx : P10.valid q x)
+  (hy : P10.valid q y) : P10.Regular q x y ↔ P10.Regular (P10.nextQ q) z w
+'P10.Raises.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.regular_equiv (q : ℕ) : ∃ e, ∀ (x y : P10.V q), P10.Regular q ↑x ↑y ↔ P10.Regular (P10.nextQ q) ↑(e x) ↑(e y)
+'P10.regular_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def P10.Box : Type :=
+Bool × P10.Cell
+P10.Box : Type
+'P10.Box' does not depend on any axioms
+def P10.paint : (Bool → Finset P10.Cell) → Finset (Bool × P10.Cell) :=
+fun t => Finset.image (fun p => (false, p)) (t false) ∪ Finset.image (fun p => (true, p)) (t true)
+P10.paint (t : Bool → Finset P10.Cell) : Finset (Bool × P10.Cell)
+'P10.paint' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.mem_paint {t : Bool → Finset P10.Cell} {b : Bool} {p : P10.Cell} : (b, p) ∈ P10.paint t ↔ p ∈ t b
+'P10.mem_paint' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.paint_card (t : Bool → Finset P10.Cell) : (P10.paint t).card = (t false).card + (t true).card
+'P10.paint_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.boxes : P10.Duo → Finset (Bool × P10.Cell) :=
+fun x => P10.paint fun b => (x b).cells
+P10.boxes (x : P10.Duo) : Finset (Bool × P10.Cell)
+'P10.boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.peaks : P10.Duo → Finset (Bool × P10.Cell) :=
+fun x => P10.paint fun b => P10.tips (x b)
+P10.peaks (x : P10.Duo) : Finset (Bool × P10.Cell)
+'P10.peaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.east : P10.Box → P10.Box :=
+fun p => (p.1, p.2.1, p.2.2 + 1)
+P10.east (p : P10.Box) : P10.Box
+'P10.east' does not depend on any axioms
+def P10.south : P10.Box → P10.Box :=
+fun p => (p.1, p.2.1 + 1, p.2.2)
+P10.south (p : P10.Box) : P10.Box
+'P10.south' does not depend on any axioms
+P10.box_mem {x : P10.Duo} {b : Bool} {a : P10.Cell} : (b, a) ∈ P10.boxes x ↔ a ∈ x b
+'P10.box_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.peak_mem {x : P10.Duo} {b : Bool} {a : P10.Cell} : (b, a) ∈ P10.peaks x ↔ a ∈ P10.tips (x b)
+'P10.peak_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.boxes_card (x : P10.Duo) : (P10.boxes x).card = P10.mass x
+'P10.boxes_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.peaks_card (x : P10.Duo) : (P10.peaks x).card = P10.rank x
+'P10.peaks_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.peak_iff {x : P10.Duo} {p : P10.Box} :
+  p ∈ P10.peaks x ↔ p ∈ P10.boxes x ∧ P10.east p ∉ P10.boxes x ∧ P10.south p ∉ P10.boxes x
+'P10.peak_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.boxes_east {x : P10.Duo} {p : P10.Box} (h : P10.east p ∈ P10.boxes x) : p ∈ P10.boxes x
+'P10.boxes_east' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.boxes_south {x : P10.Duo} {p : P10.Box} (h : P10.south p ∈ P10.boxes x) : p ∈ P10.boxes x
+'P10.boxes_south' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.boxes_le {x y : P10.Duo} : P10.boxes x ⊆ P10.boxes y ↔ x ≤ y
+'P10.boxes_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.boxes_inj : Function.Injective P10.boxes
+'P10.boxes_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.boxes_meet (x y : P10.Duo) : P10.boxes (x ⊓ y) = P10.boxes x ∩ P10.boxes y
+'P10.boxes_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.boxes_join (x y : P10.Duo) : P10.boxes (x ⊔ y) = P10.boxes x ∪ P10.boxes y
+'P10.boxes_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.mass_le {x y : P10.Duo} (h : x ≤ y) : P10.mass x ≤ P10.mass y
+'P10.mass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.eq_mass {x y : P10.Duo} (h : x ≤ y) (m : P10.mass y ≤ P10.mass x) : x = y
+'P10.eq_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.modular (x y : P10.Duo) : P10.mass (x ⊔ y) + P10.mass (x ⊓ y) = P10.mass x + P10.mass y
+'P10.modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.adj_meet {x y : P10.Duo} {q : ℕ} (hx : P10.mass x = q) (hy : P10.mass y = q) :
+  P10.adj x y ↔ P10.mass (x ⊓ y) + 1 = q
+'P10.adj_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.reg_iff {x y : P10.Duo} {q : ℕ} (hx : P10.mass x = q) (hy : P10.mass y = q) :
+  P10.Regular q x y ↔ P10.adj x y ∧ P10.rank (x ⊓ y) = P10.rho q
+'P10.reg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.card_bounded {x : P10.Duo} {q : ℕ} (g : P10.mass x ≤ q) :
+  P10.boxes x ⊆ Finset.univ ×ˢ Finset.range q ×ˢ Finset.range q
+'P10.card_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.finiteV (q : ℕ) : Finite (P10.V q)
+'P10.finiteV' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def P10.Plain : ℕ → Type :=
+fun q => { p // P10.Regular q ↑p.1 ↑p.2 }
+P10.Plain (q : ℕ) : Type
+'P10.Plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def P10.Extra : ℕ → Type :=
+fun q => { p // P10.adj ↑p.1 ↑p.2 ∧ ¬P10.Regular q ↑p.1 ↑p.2 }
+P10.Extra (q : ℕ) : Type
+'P10.Extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.arcs_split (q : ℕ) : Nat.card (P10.Arcs q) = Nat.card (P10.Plain q) + Nat.card (P10.Extra q)
+'P10.arcs_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.plain_count (q : ℕ) : Nat.card (P10.Plain q) = Nat.card (P10.Plain (P10.nextQ q))
+'P10.plain_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.one_diff {x y : P10.Duo} (h : x ≤ y) (m : P10.mass x + 1 = P10.mass y) :
+  ∃ p ∉ P10.boxes x, P10.boxes y = insert p (P10.boxes x)
+'P10.one_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.step_peaks {x y : P10.Duo} {p : P10.Box} (h : P10.boxes y = insert p (P10.boxes x)) :
+  P10.peaks y ⊆ insert p (P10.peaks x)
+'P10.step_peaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.step_rise {x y : P10.Duo} {p : P10.Box} (h : P10.boxes y = insert p (P10.boxes x)) (lt : P10.rank x < P10.rank y) :
+  P10.peaks y = insert p (P10.peaks x)
+'P10.step_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.diff_peak {x y : P10.Duo} {p : P10.Box} (h : P10.boxes y = insert p (P10.boxes x)) (hp : p ∉ P10.boxes x) :
+  p ∈ P10.peaks y
+'P10.diff_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.tip_new {x y : P10.Duo} {p : P10.Box} (tp : p ∈ P10.peaks x) (ny : p ∉ P10.boxes y) : p ∈ P10.peaks (x ⊔ y)
+'P10.tip_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.tip_common {x y : P10.Duo} {p : P10.Box} (tx : p ∈ P10.peaks x) (ty : p ∈ P10.peaks y) : p ∈ P10.peaks (x ⊔ y)
+'P10.tip_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.added_rank {x y : P10.Duo} {q : ℕ} (hx : P10.valid q x) (hy : P10.valid q y) (adjxy : P10.adj x y)
+  (bad : ¬P10.Regular q x y) : P10.rho q + 1 ≤ P10.rank (x ⊔ y)
+'P10.added_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.join_mass {x y : P10.Duo} {q : ℕ} (hx : P10.valid q x) (hy : P10.valid q y) (h : P10.adj x y) :
+  P10.mass (x ⊔ y) = q + 1
+'P10.join_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.pair_sq (x : P10.Duo) : (P10.rank x + 1) ^ 2 ≤ 4 * P10.mass x + 1
+'P10.pair_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.Stable : ℕ → Prop :=
+fun q => 4 * (q + 1) + 1 < (P10.rho q + 2) ^ 2
+P10.Stable (q : ℕ) : Prop
+'P10.Stable' depends on axioms: [propext]
+P10.stable_iff {x y : P10.Duo} {q : ℕ} (s : P10.Stable q) (hx : P10.valid q x) (hy : P10.valid q y) :
+  P10.adj x y ↔ P10.Regular q x y
+'P10.stable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.stable_next (q : ℕ) : P10.Stable (P10.nextQ q)
+'P10.stable_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.step_iso {q : ℕ} (s : P10.Stable q) : P10.Iso q (P10.nextQ q)
+'P10.step_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.stable_count {q : ℕ} (s : P10.Stable q) : Nat.card (P10.Arcs q) = Nat.card (P10.Plain q)
+'P10.stable_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.iso_refl (q : ℕ) : P10.Iso q q
+'P10.iso_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Iso.symm {q r : ℕ} (f : P10.Iso q r) : P10.Iso r q
+'P10.Iso.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Iso.trans {q r s : ℕ} (f : P10.Iso q r) (g : P10.Iso r s) : P10.Iso q s
+'P10.Iso.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.chain (f : ℕ → ℕ) (m : ℕ) (step : ∀ (k : ℕ), m ≤ k → P10.Iso (f k) (f (k + 1))) (k l : ℕ) (hk : m ≤ k)
+  (hl : m ≤ l) : P10.Iso (f k) (f l)
+'P10.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.sq_rho {k h : ℕ} (g : h ≤ k) : P10.rho ((k + 1) ^ 2 + h) = 2 * k + 1
+'P10.sq_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.prod_rho {k h : ℕ} (g : h ≤ k) : P10.rho (k * (k + 1) + h) = 2 * k
+'P10.prod_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.sq_next {k h : ℕ} (g : h ≤ k) : P10.nextQ ((k + 1) ^ 2 + h) = (k + 2) ^ 2 + h
+'P10.sq_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.prod_next {k h : ℕ} (g : h ≤ k) : P10.nextQ (k * (k + 1) + h) = (k + 1) * (k + 2) + h
+'P10.prod_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.square_stability (h k l : ℕ) (hk : h + 2 ≤ k) (hl : h + 2 ≤ l) : P10.Iso (k ^ 2 + h) (l ^ 2 + h)
+'P10.square_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.product_stability (h k l : ℕ) (hk : h + 1 ≤ k) (hl : h + 1 ≤ l) : P10.Iso (k * (k + 1) + h) (l * (l + 1) + h)
+'P10.product_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def P10.Size : Type :=
+Bool → ℕ
+P10.Size : Type
+'P10.Size' does not depend on any axioms
+def P10.sizes : ℕ → ℕ → P10.Size :=
+fun a b flag => if flag = true then b else a
+P10.sizes (a b : ℕ) : P10.Size
+'P10.sizes' does not depend on any axioms
+def P10.summit : P10.Size → P10.Duo :=
+fun s b => P10.stairs (s b)
+P10.summit (s : P10.Size) : P10.Duo
+'P10.summit' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.depth : P10.Box → ℕ :=
+fun p => p.2.1 + p.2.2
+P10.depth (p : P10.Box) : ℕ
+'P10.depth' does not depend on any axioms
+P10.summit_mass (s : P10.Size) : P10.mass (P10.summit s) = P10.tri (s false) + P10.tri (s true)
+'P10.summit_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.summit_rank (s : P10.Size) : P10.rank (P10.summit s) = s false + s true
+'P10.summit_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.in_summit {s : P10.Size} {p : P10.Box} : p ∈ P10.boxes (P10.summit s) ↔ P10.depth p < s p.1
+'P10.in_summit' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.peak_summit {s : P10.Size} {p : P10.Box} : p ∈ P10.peaks (P10.summit s) ↔ P10.depth p + 1 = s p.1
+'P10.peak_summit' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.balanced_size {q a b : ℕ} (e : a + b = P10.rho q + 1) (m : P10.tri a + P10.tri b = q + 1) : a ≤ b + 1
+'P10.balanced_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.only_summits {q : ℕ} {z : P10.Duo} (h : P10.mass z = q + 1) (g : P10.rho q + 1 ≤ P10.rank z) :
+  ∃ a b, a + b = P10.rho q + 1 ∧ a ≤ b + 1 ∧ b ≤ a + 1 ∧ z = P10.summit (P10.sizes a b)
+'P10.only_summits' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.roof : {q : ℕ} → P10.Extra q → P10.Duo :=
+fun {q} p => ↑(↑p).1 ⊔ ↑(↑p).2
+P10.roof {q : ℕ} (p : P10.Extra q) : P10.Duo
+'P10.roof' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.roof_balance {q : ℕ} (p : P10.Extra q) :
+  ∃ a b, a + b = P10.rho q + 1 ∧ a ≤ b + 1 ∧ b ≤ a + 1 ∧ P10.roof p = P10.summit (P10.sizes a b)
+'P10.roof_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.square_roof (h : ℕ) (p : P10.Extra ((h + 1) ^ 2 + h)) : P10.roof p = P10.summit (P10.sizes (h + 1) (h + 1))
+'P10.square_roof' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.product_roof (h : ℕ) (p : P10.Extra (h * (h + 1) + h)) :
+  P10.roof p = P10.summit (P10.sizes h (h + 1)) ∨ P10.roof p = P10.summit (P10.sizes (h + 1) h)
+'P10.product_roof' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.product_ne (h : ℕ) : P10.summit (P10.sizes h (h + 1)) ≠ P10.summit (P10.sizes (h + 1) h)
+'P10.product_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure P10.Threshold (q : ℕ) (s : P10.Size) : Prop
+number of parameters: 2
+fields:
+  P10.Threshold.wt : P10.mass (P10.summit s) = q + 1
+  P10.Threshold.rk : P10.rank (P10.summit s) = P10.rho q + 1
+  P10.Threshold.pos : ∀ (b : Bool), 1 ≤ s b
+constructor:
+  P10.Threshold.mk {q : ℕ} {s : P10.Size} (wt : P10.mass (P10.summit s) = q + 1)
+    (rk : P10.rank (P10.summit s) = P10.rho q + 1) (pos : ∀ (b : Bool), 1 ≤ s b) : P10.Threshold q s
+P10.Threshold (q : ℕ) (s : P10.Size) : Prop
+'P10.Threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.square_threshold (h : ℕ) : P10.Threshold ((h + 1) ^ 2 + h) (P10.sizes (h + 1) (h + 1))
+'P10.square_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.product_threshold {h : ℕ} (g : 1 ≤ h) :
+  P10.Threshold (h * (h + 1) + h) (P10.sizes h (h + 1)) ∧ P10.Threshold (h * (h + 1) + h) (P10.sizes (h + 1) h)
+'P10.product_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.terminal {x : P10.Duo} {b : Bool} {i j k l : ℕ} (h : (b, i, j) ∈ P10.peaks x) (g : (k, l) ∈ x b)
+  (le : (i, j) ≤ (k, l)) : i = k ∧ j = l
+'P10.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.cut : (s : P10.Size) → (u : P10.Box) → u ∈ P10.peaks (P10.summit s) → P10.Duo :=
+fun s u h b => { cells := {a ∈ (P10.summit s b).cells | (b, a) ≠ u}, isLowerSet := ⋯ }
+P10.cut (s : P10.Size) (u : P10.Box) (h : u ∈ P10.peaks (P10.summit s)) : P10.Duo
+'P10.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.cut_boxes {s : P10.Size} {u : P10.Box} (h : u ∈ P10.peaks (P10.summit s)) :
+  P10.boxes (P10.cut s u h) = (P10.boxes (P10.summit s)).erase u
+'P10.cut_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.cut_le {s : P10.Size} {u : P10.Box} (h : u ∈ P10.peaks (P10.summit s)) : P10.cut s u h ≤ P10.summit s
+'P10.cut_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.cut_mass {s : P10.Size} {u : P10.Box} (h : u ∈ P10.peaks (P10.summit s)) :
+  P10.mass (P10.cut s u h) + 1 = P10.mass (P10.summit s)
+'P10.cut_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.survives {x y : P10.Duo} {p : P10.Box} (le : x ≤ y) (hp : p ∈ P10.peaks y) (hx : p ∈ P10.boxes x) : p ∈ P10.peaks x
+'P10.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.internal {s : P10.Size} {x : P10.Duo} {p : P10.Box} (le : x ≤ P10.summit s) (hx : p ∈ P10.peaks x)
+  (hn : p ∉ P10.peaks (P10.summit s)) : P10.east p ∈ P10.boxes (P10.summit s) ∧ P10.south p ∈ P10.boxes (P10.summit s)
+'P10.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.split_dirs (p : P10.Box) : P10.east p ≠ P10.south p
+'P10.split_dirs' does not depend on any axioms
+P10.cut_peaks {s : P10.Size} {u : P10.Box} (h : u ∈ P10.peaks (P10.summit s)) :
+  P10.peaks (P10.cut s u h) = (P10.peaks (P10.summit s)).erase u
+'P10.cut_peaks' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.cut_rank {s : P10.Size} {u : P10.Box} (h : u ∈ P10.peaks (P10.summit s)) :
+  P10.rank (P10.cut s u h) + 1 = P10.rank (P10.summit s)
+'P10.cut_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.child : {q : ℕ} → {s : P10.Size} → P10.Threshold q s → (u : P10.Box) → u ∈ P10.peaks (P10.summit s) → P10.V q :=
+fun {q} {s} t u h => ⟨P10.cut s u h, ⋯⟩
+P10.child {q : ℕ} {s : P10.Size} (t : P10.Threshold q s) (u : P10.Box) (h : u ∈ P10.peaks (P10.summit s)) : P10.V q
+'P10.child' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.cut_inj {s : P10.Size} {u v : P10.Box} {hu : u ∈ P10.peaks (P10.summit s)} {hv : v ∈ P10.peaks (P10.summit s)}
+  (e : P10.cut s u hu = P10.cut s v hv) : u = v
+'P10.cut_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.cut_join {s : P10.Size} {u v : P10.Box} {hu : u ∈ P10.peaks (P10.summit s)} {hv : v ∈ P10.peaks (P10.summit s)}
+  (ne : u ≠ v) : P10.cut s u hu ⊔ P10.cut s v hv = P10.summit s
+'P10.cut_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.in_double {s : P10.Size} {p u v : P10.Box} {hu : u ∈ P10.peaks (P10.summit s)} {hv : v ∈ P10.peaks (P10.summit s)} :
+  p ∈ P10.boxes (P10.cut s u hu ⊓ P10.cut s v hv) ↔ (p ≠ u ∧ p ≠ v) ∧ p ∈ P10.boxes (P10.summit s)
+'P10.in_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.cut_adj {q : ℕ} {s : P10.Size} {u v : P10.Box} (t : P10.Threshold q s) {hu : u ∈ P10.peaks (P10.summit s)}
+  {hv : v ∈ P10.peaks (P10.summit s)} (ne : u ≠ v) : P10.adj (P10.cut s u hu) (P10.cut s v hv)
+'P10.cut_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.cut_of_le {q : ℕ} {s : P10.Size} {x : P10.Duo} (t : P10.Threshold q s) (hx : P10.valid q x)
+  (le : x ≤ P10.summit s) : ∃ u, ∃ (h : u ∈ P10.peaks (P10.summit s)), P10.cut s u h = x
+'P10.cut_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.Near : P10.Box → P10.Box → Prop :=
+fun u v => ∃ p, u = P10.east p ∧ v = P10.south p ∨ v = P10.east p ∧ u = P10.south p
+P10.Near (u v : P10.Box) : Prop
+'P10.Near' does not depend on any axioms
+P10.inner_iff {s : P10.Size} {u v : P10.Box} {hu : u ∈ P10.peaks (P10.summit s)} {hv : v ∈ P10.peaks (P10.summit s)} :
+  (∃ p ∈ P10.peaks (P10.cut s u hu ⊓ P10.cut s v hv), p ∉ P10.peaks (P10.summit s)) ↔ P10.Near u v
+'P10.inner_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.cut_regular {q : ℕ} {s : P10.Size} {u v : P10.Box} (t : P10.Threshold q s) {hu : u ∈ P10.peaks (P10.summit s)}
+  {hv : v ∈ P10.peaks (P10.summit s)} (ne : u ≠ v) : P10.Regular q (P10.cut s u hu) (P10.cut s v hv) ↔ P10.Near u v
+'P10.cut_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.back : P10.Size → P10.Size :=
+fun s b => s b - 1
+P10.back (s : P10.Size) : P10.Size
+'P10.back' does not depend on any axioms
+def P10.links : P10.Size → Finset (P10.Box × P10.Box) :=
+fun s => Finset.image (fun p => (P10.east p, P10.south p)) (P10.peaks (P10.summit (P10.back s)))
+P10.links (s : P10.Size) : Finset (P10.Box × P10.Box)
+'P10.links' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.same : P10.Size → Finset ((Bool × P10.Cell) × Bool × P10.Cell) :=
+fun s => Finset.image (fun p => (p, p)) (P10.peaks (P10.summit s))
+P10.same (s : P10.Size) : Finset ((Bool × P10.Cell) × Bool × P10.Cell)
+'P10.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.forbid : P10.Size → Finset ((Bool × P10.Cell) × Bool × P10.Cell) :=
+fun s => P10.same s ∪ (P10.links s ∪ Finset.image Prod.swap (P10.links s))
+P10.forbid (s : P10.Size) : Finset ((Bool × P10.Cell) × Bool × P10.Cell)
+'P10.forbid' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.slots : P10.Size → Finset ((Bool × P10.Cell) × Bool × P10.Cell) :=
+fun s => P10.peaks (P10.summit s) ×ˢ P10.peaks (P10.summit s) \ P10.forbid s
+P10.slots (s : P10.Size) : Finset ((Bool × P10.Cell) × Bool × P10.Cell)
+'P10.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.east_peak {s : P10.Size} {p : P10.Box} :
+  P10.east p ∈ P10.peaks (P10.summit s) ↔ p ∈ P10.peaks (P10.summit (P10.back s))
+'P10.east_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.south_peak {s : P10.Size} {p : P10.Box} :
+  P10.south p ∈ P10.peaks (P10.summit s) ↔ p ∈ P10.peaks (P10.summit (P10.back s))
+'P10.south_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.swapped {s : P10.Size} {u v : P10.Box} : (u, v) ∈ Finset.image Prod.swap (P10.links s) ↔ (v, u) ∈ P10.links s
+'P10.swapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.forbid_spec {s : P10.Size} {u v : P10.Box} :
+  (u, v) ∈ P10.forbid s ↔ u ∈ P10.peaks (P10.summit s) ∧ v ∈ P10.peaks (P10.summit s) ∧ (u = v ∨ P10.Near u v)
+'P10.forbid_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.slot_spec {s : P10.Size} {u v : P10.Box} :
+  (u, v) ∈ P10.slots s ↔ u ∈ P10.peaks (P10.summit s) ∧ v ∈ P10.peaks (P10.summit s) ∧ u ≠ v ∧ ¬P10.Near u v
+'P10.slot_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.east_inj : Function.Injective P10.east
+'P10.east_inj' depends on axioms: [propext]
+P10.links_count (s : P10.Size) : (P10.links s).card = s false - 1 + (s true - 1)
+'P10.links_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.links_lt {s : P10.Size} {a b : P10.Box} (h : (a, b) ∈ P10.links s) : a.2.1 < b.2.1
+'P10.links_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.links_gt {s : P10.Size} {a b : P10.Box} (h : (a, b) ∈ Finset.image Prod.swap (P10.links s)) : b.2.1 < a.2.1
+'P10.links_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.forbid_count (s : P10.Size) : (P10.forbid s).card = s false + s true + 2 * (s false - 1 + (s true - 1))
+'P10.forbid_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.slots_card {q : ℕ} {s : P10.Size} (t : P10.Threshold q s) :
+  (P10.slots s).card + (P10.rho q + 1 + 2 * (P10.rho q - 1)) = (P10.rho q + 1) ^ 2
+'P10.slots_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.place : {q : ℕ} → {s : P10.Size} → P10.Threshold q s → ↥(P10.slots s) → P10.Extra q :=
+fun {q} {s} t a =>
+  have h := ⋯;
+  ⟨(P10.child t (↑a).1 ⋯, P10.child t (↑a).2 ⋯), ⋯⟩
+P10.place {q : ℕ} {s : P10.Size} (t : P10.Threshold q s) (a : ↥(P10.slots s)) : P10.Extra q
+'P10.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.place_roof {q : ℕ} {s : P10.Size} (t : P10.Threshold q s) (a : ↥(P10.slots s)) :
+  P10.roof (P10.place t a) = P10.summit s
+'P10.place_roof' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.place_inj {q : ℕ} {s : P10.Size} (t : P10.Threshold q s) : Function.Injective (P10.place t)
+'P10.place_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.place_surj {q : ℕ} {s : P10.Size} (t : P10.Threshold q s) (p : P10.Extra q) (eq : P10.roof p = P10.summit s) :
+  ∃ a, P10.place t a = p
+'P10.place_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.single_count {q : ℕ} {s : P10.Size} (t : P10.Threshold q s) (h : ∀ (p : P10.Extra q), P10.roof p = P10.summit s) :
+  Nat.card (P10.Extra q) = (P10.slots s).card
+'P10.single_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.double_count {q : ℕ} {s r : P10.Size} (t : P10.Threshold q s) (g : P10.Threshold q r)
+  (ne : P10.summit s ≠ P10.summit r) (h : ∀ (p : P10.Extra q), P10.roof p = P10.summit s ∨ P10.roof p = P10.summit r) :
+  Nat.card (P10.Extra q) = (P10.slots s).card + (P10.slots r).card
+'P10.double_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.delta {q n : ℕ} (h : Nat.card (P10.Extra q) = 2 * n) : P10.edges q = P10.edges (P10.nextQ q) + n
+'P10.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.square_extra (h : ℕ) : Nat.card (P10.Extra ((h + 1) ^ 2 + h)) = 2 * (2 * h ^ 2 + h + 1)
+'P10.square_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.product_extra (h : ℕ) (g : 1 ≤ h) : Nat.card (P10.Extra (h * (h + 1) + h)) = 2 * (4 * h ^ 2 + 2 - 2 * h)
+'P10.product_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.square_difference (h : ℕ) : P10.edges ((h + 1) ^ 2 + h) = P10.edges ((h + 2) ^ 2 + h) + (2 * h ^ 2 + h + 1)
+'P10.square_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.product_difference (h : ℕ) (g : 1 ≤ h) :
+  P10.edges (h * (h + 1) + h) = P10.edges ((h + 1) * (h + 2) + h) + (4 * h ^ 2 + 2 - 2 * h)
+'P10.product_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.conjecture_6_1 : P10.Conjecture61
+'P10.conjecture_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.adj_flip {x y : P10.Duo} (a : P10.adj x y) : P10.adj y x
+'P10.adj_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.adj_ne {x y : P10.Duo} (a : P10.adj x y) : x ≠ y
+'P10.adj_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.flipArc : {q : ℕ} → P10.Arcs q → P10.Arcs q :=
+fun {q} p => ⟨((↑p).2, (↑p).1), ⋯⟩
+P10.flipArc {q : ℕ} (p : P10.Arcs q) : P10.Arcs q
+'P10.flipArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.flip_ne {q : ℕ} (p : P10.Arcs q) : p ≠ P10.flipArc p
+'P10.flip_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.endpoints : {q : ℕ} → P10.Arcs q → Set (P10.V q) :=
+fun {q} p => {(↑p).1, (↑p).2}
+P10.endpoints {q : ℕ} (p : P10.Arcs q) : Set (P10.V q)
+'P10.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def P10.Unordered : ℕ → Type :=
+fun q => ↑(Set.range P10.endpoints)
+P10.Unordered (q : ℕ) : Type
+'P10.Unordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.orient : {q : ℕ} → P10.Unordered q → P10.Arcs q :=
+fun {q} e => Classical.choose ⋯
+P10.orient {q : ℕ} (e : P10.Unordered q) : P10.Arcs q
+'P10.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.orient_spec {q : ℕ} (e : P10.Unordered q) : P10.endpoints (P10.orient e) = ↑e
+'P10.orient_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.ordered : {q : ℕ} → P10.Unordered q × Bool → P10.Arcs q :=
+fun {q} z => if z.2 = true then P10.flipArc (P10.orient z.1) else P10.orient z.1
+P10.ordered {q : ℕ} (z : P10.Unordered q × Bool) : P10.Arcs q
+'P10.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.ordered_ends {q : ℕ} (z : P10.Unordered q × Bool) : P10.endpoints (P10.ordered z) = ↑z.1
+'P10.ordered_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.ordered_bij (q : ℕ) : Function.Bijective P10.ordered
+'P10.ordered_bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.arcs_twice (q : ℕ) : Nat.card (P10.Arcs q) = Nat.card (P10.Unordered q) * 2
+'P10.arcs_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.edges_unordered (q : ℕ) : P10.edges q = Nat.card (P10.Unordered q)
+'P10.edges_unordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+def P10.Literal61 : Prop :=
+(∀ (h k l : ℕ), h + 2 ≤ k → h + 2 ≤ l → P10.Iso (k ^ 2 + h) (l ^ 2 + h)) ∧
+  (∀ (h k l : ℕ), h + 1 ≤ k → h + 1 ≤ l → P10.Iso (k * (k + 1) + h) (l * (l + 1) + h)) ∧
+    (∀ (h : ℕ),
+        ↑(Nat.card (P10.Unordered ((h + 1) ^ 2 + h))) - ↑(Nat.card (P10.Unordered ((h + 2) ^ 2 + h))) =
+          2 * ↑h ^ 2 + ↑h + 1) ∧
+      ∀ (h : ℕ),
+        1 ≤ h →
+          ↑(Nat.card (P10.Unordered (h * (h + 1) + h))) - ↑(Nat.card (P10.Unordered ((h + 1) * (h + 2) + h))) =
+            4 * ↑h ^ 2 - 2 * ↑h + 2
+P10.Literal61 : Prop
+'P10.Literal61' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.literal_6_1 : P10.Literal61
+'P10.literal_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.empty_degree : P10.d ⊥ = 0
+'P10.empty_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.undirected_finite (q : ℕ) : Finite (P10.Unordered q)
+'P10.undirected_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.Iso.edges_eq {q r : ℕ} (h : P10.Iso q r) : P10.edges q = P10.edges r
+'P10.Iso.edges_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.control_square : ¬P10.Iso 1 4
+'P10.control_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+P10.control_product : ¬P10.Iso 3 7
+'P10.control_product' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,51 @@
+@[reducible] def Readback.Point : ℕ → Type :=
+fun q =>
+  { p //
+    p.1.cells.card + p.2.cells.card = q ∧ p.1.rowLens.toFinset.card + p.2.rowLens.toFinset.card = (4 * q + 1).sqrt - 1 }
+def Readback.D : YoungDiagram → YoungDiagram → ℕ :=
+fun a b => (a.cells \ b.cells ∪ b.cells \ a.cells).card
+def Readback.Adj : {q : ℕ} → Point q → Point q → Prop :=
+fun {q} x y => D (↑x).1 (↑y).1 + D (↑x).2 (↑y).2 = 2
+def Readback.Isomorphic : ℕ → ℕ → Prop :=
+fun q r => ∃ f, ∀ (x y : Point q), Adj x y ↔ Adj (f x) (f y)
+@[reducible] def Readback.Edges : ℕ → Type :=
+fun q => { s // ∃ x y, Adj x y ∧ s = {x, y} }
+def Readback.e : ℕ → ℤ :=
+fun q => ↑(Nat.card (Edges q))
+def Readback.Original : Prop :=
+(∀ (h k l : ℕ), h + 2 ≤ k → h + 2 ≤ l → Isomorphic (k ^ 2 + h) (l ^ 2 + h)) ∧
+  (∀ (h k l : ℕ), h + 1 ≤ k → h + 1 ≤ l → Isomorphic (k * (k + 1) + h) (l * (l + 1) + h)) ∧
+    (∀ (h : ℕ), e ((h + 1) ^ 2 + h) - e ((h + 2) ^ 2 + h) = 2 * ↑h ^ 2 + ↑h + 1) ∧
+      ∀ (h : ℕ), 1 ≤ h → e (h * (h + 1) + h) - e ((h + 1) * (h + 2) + h) = 4 * ↑h ^ 2 - 2 * ↑h + 2
+def Readback.points : (q : ℕ) → Point q ≃ P10.V q :=
+fun q =>
+  { toFun := fun x => ⟨fun b => if b = true then (↑x).2 else (↑x).1, ⋯⟩, invFun := fun x => ⟨(↑x false, ↑x true), ⋯⟩,
+    left_inv := ⋯, right_inv := ⋯ }
+Readback.delta_eq (x y : YoungDiagram) : D x y = P10.dist x y
+Readback.relation {q : ℕ} (x y : Point q) : Adj x y ↔ P10.adj ↑((points q) x) ↑((points q) y)
+Readback.transfer {q r : ℕ} (h : P10.Iso q r) : Isomorphic q r
+def Readback.send : (q : ℕ) → Edges q → P10.Unordered q :=
+fun q s => ⟨⇑(points q) '' ↑s, ⋯⟩
+Readback.send_bij (q : ℕ) : Function.Bijective (send q)
+Readback.finite_edges (q : ℕ) : Finite (Edges q)
+Readback.count (q : ℕ) : e q = ↑(Nat.card (P10.Unordered q))
+Readback.original : Original
+Readback.labels {q : ℕ} {x y z w : P10.Duo} (s : P10.Stable q) (hx : P10.valid q x) (hy : P10.valid q y)
+  (f : P10.Raises x z) (g : P10.Raises y w) : P10.adj x y ↔ P10.adj z w
+'Readback.Point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readback.D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readback.Adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readback.Isomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readback.Edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readback.e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readback.Original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readback.points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readback.delta_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readback.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readback.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readback.send' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readback.send_bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readback.finite_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readback.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readback.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readback.labels' depends on axioms: [propext, Classical.choice, Quot.sound]

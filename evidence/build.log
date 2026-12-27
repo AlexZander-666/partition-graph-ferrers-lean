@@ -1,0 +1,97 @@
+./CITATION.cff: OK
+./LICENSE: OK
+./README.md: OK
+./check.log: OK
+./check.py: OK
+./first.log: OK
+./first.py: OK
+./formal/Arms.lean: OK
+./formal/Audit.lean: OK
+./formal/Controls.lean: OK
+./formal/Corners.lean: OK
+./formal/Deck.lean: OK
+./formal/Delete.lean: OK
+./formal/Encode.lean: OK
+./formal/Fibres.lean: OK
+./formal/Neighbours.lean: OK
+./formal/Proof.lean: OK
+./formal/Readback.lean: OK
+./formal/Rise.lean: OK
+./formal/Slots.lean: OK
+./formal/Stability.lean: OK
+./formal/Stair.lean: OK
+./formal/Statement.lean: OK
+./formal/Summit.lean: OK
+./formal/Undirected.lean: OK
+./formal/Union.lean: OK
+./formal/lake-manifest.json: OK
+./formal/lakefile.toml: OK
+./formal/lean-toolchain: OK
+./formal/modules: OK
+./formal/verify.py: OK
+2026-12-27T04:20:13.213486+00:00 source manifest b75ebae254840d8b7493c876a97eaada4770b5d0f1d3df0a2f26afd3c146825d aarch64 Linux 6.17.0-1008-nvidia
+2026-12-27T04:20:13.213593+00:00 affinity {3} python 3.12.3
+2026-12-27T04:20:13.238646+00:00 PIN mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-27T04:20:13.246520+00:00 PIN plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+2026-12-27T04:20:13.251829+00:00 PIN LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+2026-12-27T04:20:13.256141+00:00 PIN importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+2026-12-27T04:20:13.260399+00:00 PIN proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+2026-12-27T04:20:13.264728+00:00 PIN aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+2026-12-27T04:20:13.268912+00:00 PIN Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+2026-12-27T04:20:13.273597+00:00 PIN batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+2026-12-27T04:20:13.278134+00:00 PIN Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+2026-12-27T04:20:13.318522+00:00 Version rc 0 wall 0.04 cpu 0.039 rssKiB_to_date 92668 cmd $TOOLCHAIN/bin/lean --version
+2026-12-27T04:20:13.318666+00:00 Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release) LeanChecker source eb5dee411837629f09c5c18d63cc833d30335a46048bc586642742e90aa65d5f
+2026-12-27T04:20:14.799776+00:00 build-Statement rc 0 wall 1.481 cpu 1.378 rssKiB_to_date 1817464 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true -o lib/Statement.olean Statement.lean
+2026-12-27T04:20:16.907868+00:00 build-Corners rc 0 wall 2.108 cpu 1.851 rssKiB_to_date 1832512 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true -o lib/Corners.olean Corners.lean
+2026-12-27T04:20:21.254185+00:00 build-Stair rc 0 wall 4.346 cpu 4.002 rssKiB_to_date 1850044 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true -o lib/Stair.olean Stair.lean
+2026-12-27T04:20:23.477873+00:00 build-Arms rc 0 wall 2.223 cpu 2.098 rssKiB_to_date 1850044 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true -o lib/Arms.olean Arms.lean
+2026-12-27T04:20:26.126193+00:00 build-Encode rc 0 wall 2.648 cpu 2.434 rssKiB_to_date 1851156 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true -o lib/Encode.olean Encode.lean
+2026-12-27T04:20:28.821355+00:00 build-Rise rc 0 wall 2.695 cpu 2.52 rssKiB_to_date 1851156 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true -o lib/Rise.olean Rise.lean
+2026-12-27T04:20:30.801026+00:00 build-Deck rc 0 wall 1.979 cpu 1.945 rssKiB_to_date 1851156 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true -o lib/Deck.olean Deck.lean
+2026-12-27T04:20:32.716288+00:00 build-Union rc 0 wall 1.915 cpu 1.85 rssKiB_to_date 1851156 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true -o lib/Union.olean Union.lean
+2026-12-27T04:20:35.337991+00:00 build-Stability rc 0 wall 2.621 cpu 2.49 rssKiB_to_date 1851156 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true -o lib/Stability.olean Stability.lean
+2026-12-27T04:20:38.838292+00:00 build-Summit rc 0 wall 3.5 cpu 3.46 rssKiB_to_date 1862204 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true -o lib/Summit.olean Summit.lean
+2026-12-27T04:20:40.975506+00:00 build-Delete rc 0 wall 2.137 cpu 1.948 rssKiB_to_date 1862204 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true -o lib/Delete.olean Delete.lean
+2026-12-27T04:20:42.645589+00:00 build-Neighbours rc 0 wall 1.67 cpu 1.664 rssKiB_to_date 1862204 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true -o lib/Neighbours.olean Neighbours.lean
+2026-12-27T04:20:44.907029+00:00 build-Slots rc 0 wall 2.261 cpu 2.146 rssKiB_to_date 1862204 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true -o lib/Slots.olean Slots.lean
+2026-12-27T04:20:46.491303+00:00 build-Fibres rc 0 wall 1.584 cpu 1.493 rssKiB_to_date 1862204 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true -o lib/Fibres.olean Fibres.lean
+2026-12-27T04:20:49.970139+00:00 build-Proof rc 0 wall 3.479 cpu 3.154 rssKiB_to_date 1862204 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true -o lib/Proof.olean Proof.lean
+2026-12-27T04:20:51.932936+00:00 build-Undirected rc 0 wall 1.962 cpu 1.811 rssKiB_to_date 1862204 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true -o lib/Undirected.olean Undirected.lean
+2026-12-27T04:20:53.329941+00:00 build-Controls rc 0 wall 1.397 cpu 1.359 rssKiB_to_date 1862204 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true -o lib/Controls.olean Controls.lean
+2026-12-27T04:20:55.134798+00:00 build-Readback rc 0 wall 1.804 cpu 1.714 rssKiB_to_date 1862204 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true -o lib/Readback.olean Readback.lean
+2026-12-27T04:20:57.751144+00:00 build-Audit rc 0 wall 2.616 cpu 2.474 rssKiB_to_date 1862204 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true -o lib/Audit.olean Audit.lean
+2026-12-27T04:20:57.755653+00:00 AXIOMS 268 accepted. Deliberate mutation, truncation, duplication rejected.
+2026-12-27T04:20:59.424434+00:00 replay-Statement rc 0 wall 1.668 cpu 1.612 rssKiB_to_date 2136856 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true ReplayOne.lean
+2026-12-27T04:21:01.238907+00:00 replay-Corners rc 0 wall 1.814 cpu 1.755 rssKiB_to_date 2137140 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true ReplayOne.lean
+2026-12-27T04:21:03.068968+00:00 replay-Stair rc 0 wall 1.83 cpu 1.815 rssKiB_to_date 2137964 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true ReplayOne.lean
+2026-12-27T04:21:04.986128+00:00 replay-Arms rc 0 wall 1.917 cpu 1.815 rssKiB_to_date 2138464 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true ReplayOne.lean
+2026-12-27T04:21:07.192246+00:00 replay-Encode rc 0 wall 2.206 cpu 2.026 rssKiB_to_date 2139184 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true ReplayOne.lean
+2026-12-27T04:21:09.120307+00:00 replay-Rise rc 0 wall 1.928 cpu 1.88 rssKiB_to_date 2140044 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true ReplayOne.lean
+2026-12-27T04:21:10.904922+00:00 replay-Deck rc 0 wall 1.784 cpu 1.701 rssKiB_to_date 2140304 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true ReplayOne.lean
+2026-12-27T04:21:12.786989+00:00 replay-Union rc 0 wall 1.882 cpu 1.76 rssKiB_to_date 2140772 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true ReplayOne.lean
+2026-12-27T04:21:15.029954+00:00 replay-Stability rc 0 wall 2.243 cpu 1.701 rssKiB_to_date 2141084 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true ReplayOne.lean
+2026-12-27T04:21:16.912858+00:00 replay-Summit rc 0 wall 1.883 cpu 1.864 rssKiB_to_date 2141592 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true ReplayOne.lean
+2026-12-27T04:21:18.684465+00:00 replay-Delete rc 0 wall 1.771 cpu 1.708 rssKiB_to_date 2141816 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true ReplayOne.lean
+2026-12-27T04:21:20.478889+00:00 replay-Neighbours rc 0 wall 1.794 cpu 1.705 rssKiB_to_date 2142108 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true ReplayOne.lean
+2026-12-27T04:21:22.335872+00:00 replay-Slots rc 0 wall 1.857 cpu 1.693 rssKiB_to_date 2142480 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true ReplayOne.lean
+2026-12-27T04:21:24.201478+00:00 replay-Fibres rc 0 wall 1.865 cpu 1.64 rssKiB_to_date 2142720 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true ReplayOne.lean
+2026-12-27T04:21:26.048372+00:00 replay-Proof rc 0 wall 1.847 cpu 1.685 rssKiB_to_date 2142816 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true ReplayOne.lean
+2026-12-27T04:21:27.804686+00:00 replay-Undirected rc 0 wall 1.756 cpu 1.65 rssKiB_to_date 2143152 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true ReplayOne.lean
+2026-12-27T04:21:29.550285+00:00 replay-Controls rc 0 wall 1.745 cpu 1.627 rssKiB_to_date 2143152 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true ReplayOne.lean
+2026-12-27T04:21:31.172651+00:00 replay-Readback rc 0 wall 1.622 cpu 1.608 rssKiB_to_date 2143152 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true ReplayOne.lean
+2026-12-27T04:21:32.825150+00:00 replay-Audit rc 0 wall 1.652 cpu 1.617 rssKiB_to_date 2143152 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true ReplayOne.lean
+2026-12-27T04:21:32.851583+00:00 PIN mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-27T04:21:32.857205+00:00 PIN plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+2026-12-27T04:21:32.862186+00:00 PIN LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+2026-12-27T04:21:32.867380+00:00 PIN importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+2026-12-27T04:21:32.872917+00:00 PIN proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+2026-12-27T04:21:32.878417+00:00 PIN aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+2026-12-27T04:21:32.883225+00:00 PIN Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+2026-12-27T04:21:32.888184+00:00 PIN batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+2026-12-27T04:21:32.892724+00:00 PIN Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+2026-12-27T04:21:32.894062+00:00 PASS 19 fresh modules, exact replay, 268 public declarations; source and pins unchanged
+2026-12-27T04:21:34.179497+00:00 contract rc 0 wall 1.285 cpu 1.256 rssKiB_to_date 2143152 cmd $TOOLCHAIN/bin/lean -j1 -DwarningAsError=true Contract.lean
+2026-12-27T04:21:35.515875+00:00 WrongConstant expected rejection 1
+2026-12-27T04:21:36.807087+00:00 WrongThreshold expected rejection 1
+2026-12-27T04:21:36.807160+00:00 PASS contract and negative controls

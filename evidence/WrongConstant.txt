@@ -1,0 +1,6 @@
+WrongConstant.lean:4:2: error: Type mismatch
+  P10.square_difference h
+has type
+  P10.edges ((h + 1) ^ 2 + h) = P10.edges ((h + 2) ^ 2 + h) + (2 * h ^ 2 + h + 1)
+but is expected to have type
+  P10.edges ((h + 1) ^ 2 + h) = P10.edges ((h + 2) ^ 2 + h) + (2 * h ^ 2 + h + 2)
