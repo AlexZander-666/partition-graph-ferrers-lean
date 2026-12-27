@@ -1,0 +1,21 @@
+S h=0 k=1 q=1 V=2 E=1 ordinary=0 cross=1 same_extra=0 pred=1 with_child=1 label_graph=d831951b97916cadf0ff9e7233dd6138a9466d3d299b66f374415191eeab66f4
+S h=0 k=2 q=4 V=2 E=0 ordinary=0 cross=0 same_extra=0 pred=10 with_child=6 label_graph=eb8847802741be151bf6b121b5515513cacf92dcb91dc304e76befaa7ed93918
+S h=0 k=3 q=9 V=2 E=0 ordinary=0 cross=0 same_extra=0 pred=185 with_child=10 label_graph=eb8847802741be151bf6b121b5515513cacf92dcb91dc304e76befaa7ed93918
+S h=1 k=2 q=5 V=8 E=16 ordinary=12 cross=4 same_extra=0 pred=20 with_child=14 label_graph=8c543ab9316e15c5c0a620e18a85822afc73f1f09083be1a3d9a33f40404a290
+S h=1 k=3 q=10 V=8 E=12 ordinary=12 cross=0 same_extra=0 pred=300 with_child=34 label_graph=b3afc56ac4a9cf9a8ab9dcd8c1cd1f0af26fa345ad18f777cb1a31a7def505ee
+S h=1 k=4 q=17 V=8 E=12 ordinary=12 cross=0 same_extra=0 pred=5822 with_child=50 label_graph=b3afc56ac4a9cf9a8ab9dcd8c1cd1f0af26fa345ad18f777cb1a31a7def505ee
+S h=2 k=3 q=11 V=30 E=91 ordinary=80 cross=9 same_extra=2 pred=481 with_child=107 label_graph=6e88d3cc8c94663c06dbdeaf2a8a48b66422d352db023ffc9ab8bb60f092bf20
+S h=2 k=4 q=18 V=30 E=80 ordinary=80 cross=0 same_extra=0 pred=8470 with_child=178 label_graph=bbaa595c5e9c815a305733a19d45a3f64152728531472d5155e2419b82a45246
+P h=0 k=1 q=2 V=1 E=0 ordinary=0 cross=0 same_extra=0 pred=2 with_child=2 label_graph=6bc940274ef6de0640b6ae4efb23ffa42775d6a487066c65e625565726d653a4
+P h=0 k=2 q=6 V=1 E=0 ordinary=0 cross=0 same_extra=0 pred=36 with_child=4 label_graph=6bc940274ef6de0640b6ae4efb23ffa42775d6a487066c65e625565726d653a4
+P h=1 k=1 q=3 V=6 E=10 ordinary=6 cross=4 same_extra=0 pred=5 with_child=5 label_graph=7491a8b7233f1ef5594196afda384bcb33c89e6095933d59b247307896de44e1
+P h=1 k=2 q=7 V=6 E=6 ordinary=6 cross=0 same_extra=0 pred=65 with_child=21 label_graph=25140fcd666ee36ccb6c742954fa1f783ca3d52fbe8739284103dbad1ea49414
+P h=1 k=3 q=13 V=6 E=6 ordinary=6 cross=0 same_extra=0 pred=1165 with_child=33 label_graph=25140fcd666ee36ccb6c742954fa1f783ca3d52fbe8739284103dbad1ea49414
+P h=1 k=4 q=21 V=6 E=6 ordinary=6 cross=0 same_extra=0 pred=24842 with_child=45 label_graph=25140fcd666ee36ccb6c742954fa1f783ca3d52fbe8739284103dbad1ea49414
+P h=2 k=2 q=8 V=22 E=66 ordinary=52 cross=12 same_extra=2 pred=110 with_child=52 label_graph=bc2889a3e8fc2b4a7a24f5300761413cc99fed82b376745c96152306938c3a0d
+P h=2 k=3 q=14 V=22 E=52 ordinary=52 cross=0 same_extra=0 pred=1770 with_child=110 label_graph=d082442fc69cedd147966688e9f24c6e10b1ec95736487130870b2250a526000
+P h=2 k=4 q=22 V=22 E=52 ordinary=52 cross=0 same_extra=0 pred=35002 with_child=154 label_graph=d082442fc69cedd147966688e9f24c6e10b1ec95736487130870b2250a526000
+P h=3 k=3 q=15 V=68 E=282 ordinary=250 cross=24 same_extra=8 pred=2665 with_child=282 label_graph=4072af7d00bd3c81691f5757dd1cac91644b497be4fc16525b8b10a8e52c01ae
+P h=3 k=4 q=23 V=68 E=250 ordinary=250 cross=0 same_extra=0 pred=49010 with_child=450 label_graph=e0cd2a5e3101025e710ed057713d7ad2ee5f16bba92919e54e6ea6170f6350d3
+mutants caught on levels: only H(q-1) 5 include consecutive 5
+PASS
