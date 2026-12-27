@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Lean verification of stability and edge counts for partition graphs},pdfauthor={Bowen Zuo and Xiaojuan Luo}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\sq}{\square}
+\newcommand{\wh}{\mathcal W}
+\newcommand{\N}{\mathbb N}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{A Lean verification of stability and edge counts\\for partition graphs}
+\author{Bowen Zuo \qquad Xiaojuan Luo\\[3pt]
+\small East China University of Science and Technology\\
+\small Shanghai, China\\[2pt]\small Correspondence to Xiaojuan Luo, \texttt{luoxj@ecust.edu.cn}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We formalize the two isomorphisms and two edge differences of
+Lyudogovskiy's Conjecture 6.1 directly on ordered pairs of Ferrers diagrams.
+Both paper proofs and a Lean development on raw partitions are already
+available. We give an independent Mathlib proof using Young diagrams.
+We separate edges according to
+the number of corners in the intersection of their endpoints. Intersections
+of full rank give a graph that persists under a simultaneous increase of
+the two staircase sizes. Every other edge determines a unique balanced
+pair of staircases by union. Counting pairs of deleted corners then gives
+both edge differences. The Lean theorem uses unordered endpoint sets
+and integer subtraction.
+\end{abstract}
+
+\section{Statement and scope}
+A partition is a left-justified Ferrers diagram with weakly decreasing
+positive row lengths. We allow the empty diagram. Write $d(U)$ for
+the number of distinct positive row lengths of $U$. For an ordered pair
+$X=(U,V)$ put $|X|=|U|+|V|$ and $\rk X=d(U)+d(V)$. We regard the cells
+of the two diagrams as tagged by their coordinate, so that set operations
+are coordinatewise. For $q\in\N=\{0,1,\ldots\}$ set
+\[
+ t=\rho(q)=\lfloor\sqrt{4q+1}\rfloor-1,\qquad
+ V_q=\{X:|X|=q,\ \rk X=t\}.
+\]
+In $H(q)$ two members $X,Y$ of $V_q$ form an edge if
+$|X\mathbin{\triangle}Y|=2$. Put $e(q)=|E(H(q))|$, counting each edge once.
+
+\begin{theorem}[Lyudogovskiy's Conjecture 6.1 {\cite{L}}]\label{th}
+For each $h\in\N$, the graphs $H(k^2+h)$ are mutually isomorphic for
+integers $k\ge h+2$, and the graphs $H(k(k+1)+h)$ are mutually isomorphic
+for integers $k\ge h+1$. Moreover,
+\begin{align*}
+ e((h+1)^2+h)-e((h+2)^2+h)&=2h^2+h+1 &&(h\ge0),\\
+ e(h(h+1)+h)-e((h+1)(h+2)+h)&=4h^2-2h+2 &&(h\ge1).
+\end{align*}
+\end{theorem}
+
+Stone \cite{S} and Eucaristo \cite{E} give proofs of all four assertions.
+He \cite[Theorems 2 and 3]{H} gives the fixed-profile description by
+completing certain paths to cliques. Eucaristo also supplies Lean proofs
+for a label model, with the translation to Ferrers diagrams and the
+interpretation of the counts argued on paper. JuryBu \cite{J} already
+gives all four statements in Lean on raw partitions. That development
+enumerates ordered adjacent pairs, divides by two and counts exceptional
+label pairs (\texttt{Stair.Finite} and \texttt{Stair.Count}). Here we use
+Mathlib's Young diagrams and classify edges by intersections and unions.
+We claim priority for neither the conclusions nor their formalization.
+
+\section{The staircase coordinates}
+Let $\delta_s=(s,s-1,\ldots,1)$ and $T_s=s(s+1)/2$, with $\delta_0$
+empty. A removable cell is called a corner. The last row of each
+distinct length supplies exactly one corner. Hence a diagram with $s$
+corners has at least $T_s$ cells, with equality precisely for $\delta_s$.
+The least size $w(t)$ of a pair of rank $t$ is attained at the balanced
+ordered pairs of staircases. Indeed moving one unit from the larger to
+the smaller of two indices differing by at least two strictly decreases
+the sum of their triangular numbers. Thus
+\[
+ w(2k)=k(k+1),\qquad w(2k+1)=(k+1)^2,\qquad
+ w(t)=\left\lceil\frac{(t+1)^2-1}{4}\right\rceil .
+\]
+In particular $w(t)\le q<w(t+1)$ for $t=\rho(q)$.
+
+For $X=(U,V)\in V_q$ write $(a,b)=(d(U),d(V))$ and $u=q-T_a-T_b$.
+Increasing either index by one would give a lower bound greater than $q$,
+so $0\le u\le\min(a,b)$. Substitution gives the following table for $k\ge1$.
+\[
+\begin{array}{c|c|c|c|c|c}
+ q& h &t &(a,b)&u&w(t+1)-q\\ \hline
+ k^2+h&0\le h<k&2k-1&(k+j,k-1-j)&h-j(j+1)& k-h\\
+ k(k+1)+h&0\le h\le k&2k&(k+j,k-j)&h-j^2& k+1-h
+\end{array}
+\]
+Take every integer $j$ with $u\ge0$. A negative index would force
+$j(j+1)\ge k(k+1)$ or $j^2\ge(k+1)^2$, respectively. The allowed
+$j$ therefore depend only on the family and $h$.
+
+We need a containment property of the coordinates in \cite[eq.~(5)]{L}.
+Given partitions $P,Q$ with $|P|+|Q|\le s$, write $P'_i$ for column
+heights and $m(P)$ for the largest part, zero for the empty partition. Put
+\[
+ R_s(P)=\{(i,s+1-i+\ell):1\le i\le s,\ 1\le\ell\le P'_i\},\qquad
+ F_s(P,Q)=\delta_s\ \dot\cup\ R_s(P)\ \dot\cup\ R_s(Q)^{\mathsf T}.
+\]
+Coordinates start at one and the superscript denotes transposition.
+
+\begin{lemma}\label{coord}
+The map $F_s$ bijects these pairs with the diagrams of $s$ corners
+and size at most $T_s+s$. It preserves and reflects componentwise
+inclusion.
+\end{lemma}
+\begin{proof}
+For distinct lengths $L_1>\cdots>L_s>L_{s+1}=0$ with multiplicities
+$1+y_i$ for $1\le i\le s$, put $x_i=L_i-L_{i+1}-1$. The excess over $T_s$
+equals
+\[
+ \sum_i i x_i+\sum_i(s+1-i)y_i+\sum_{i\le j} y_i x_j.
+\]
+If $y_i x_j>0$ with $i\le j$, the first two sums already contribute
+at least $s+1$. Thus the last sum vanishes. Record $x_i$ copies of $i$
+in $P$ and $y_i$ copies of $s+1-i$ in $Q$. Conversely the size bound
+excludes the same products for any such $P,Q$. The lengths and
+multiplicities are recovered uniquely. Inserting the rows of $Q$ into
+$\delta_s$ adds $Q'_i$ cells below column $i$. Since $m(P)+m(Q)\le s$,
+the first $m(P)$ rows are longer than all inserted rows. Extending those
+rows by $P'_i$ realizes precisely the prescribed gaps. This proves the
+disjoint decomposition, including $s=0$.
+
+On the line of cells with row plus column $s+2$ the vacant row indices
+are $[m(P)+1,s+1-m(Q)]$, a nonempty interval. For nested diagrams
+the larger one's interval lies in the smaller one's. A cell common to
+$R_s(P)$ and $R_s(D)^{\mathsf T}$ would require $m(P)+m(D)\ge s+2$,
+forcing the vacant intervals for $(P,Q)$ and $(C,D)$ to be disjoint.
+The other crossing is excluded by symmetry. Thus inclusion compares
+the two right extensions and the two lower extensions separately.
+Reading their lengths gives $P\subseteq C$ and $Q\subseteq D$ if
+$F_s(P,Q)\subseteq F_s(C,D)$. The converse follows from the formula.
+\end{proof}
+
+\section{Edges classified by intersection}
+By Lemma~\ref{coord}, each vertex is labelled by $j$ and an ordered quadruple of
+partitions of total size $u$, two per diagram. The bound on $u$ makes
+every such quadruple admissible. Keeping this label as $k$ increases by
+one gives a bijection between consecutive levels of the family.
+
+For $q\ge1$ let $c(W)$ count the members of $V_q$ obtained by adding one
+cell to an ordered pair $W$ of size $q-1$. Every edge has a unique
+intersection of that size, and two distinct extensions meet exactly in
+their predecessor. Consequently
+\[
+ e(q)=\sum_{|W|=q-1}\binom{c(W)}2 .
+\]
+The sum includes all ordered pairs. Every predecessor has rank at most
+$t$ since $q-1<w(t+1)$. Adding a cell raises rank by at most one.
+Thus only ranks $t$ and $t-1$ can contribute.
+
+\begin{lemma}\label{reg}
+Under the label bijection the edges whose intersection has rank $t$
+correspond in both directions to those with full intersection rank
+at the next level.
+\end{lemma}
+\begin{proof}
+Adding a cell without changing the total rank preserves both indices.
+At fixed $j$ the rank-$t$ predecessors have the same staircase sizes
+and quadruples of weight $u-1$, with none if $u=0$. Lemma~\ref{coord}
+identifies all their extensions with adding one cell to any one of the
+four partitions. This description is independent of $k$ and includes
+every such addition because the resulting weight is $u$. Thus both the
+rank-$t$ predecessors and all their incidences with vertices correspond bijectively.
+\end{proof}
+
+\begin{lemma}\label{roof}
+If two different extensions of a rank-$(t-1)$ predecessor are vertices,
+their union is a balanced ordered pair of staircases of size $q+1=w(t+1)$.
+\end{lemma}
+\begin{proof}
+Each addition raises rank. In a row of length $x>0$ this requires
+at least two copies of $x$ and no copy of $x+1$. For a new row it
+requires absence of length one. In a given diagram there is just one
+addable position for each eligible old length, including zero. Thus two
+different additions to the same diagram create distinct new lengths
+while retaining all old positive lengths. Additions in different
+coordinates are independent. Their union is a diagram pair, has rank
+$t+1$ and has size $q+1$. Since $q<w(t+1)$, equality with the minimum
+size follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th}]
+In the stated stable ranges the last column of the table is at least
+two. Lemma~\ref{roof} excludes every edge except those of
+Lemma~\ref{reg}. The label bijection is therefore a graph isomorphism,
+and composition and inversion cover any two stable levels.
+
+At the preceding level count the remaining edges by their union
+$(\delta_A,\delta_B)$. Delete one corner for each endpoint, using two
+distinct corners in total. A single deletion loses exactly one distinct
+length and gives a vertex. Two deletions in different diagrams or in
+nonconsecutive rows of the same diagram lose two distinct lengths:
+each shortened row merges with an unchanged length or disappears.
+For consecutive rows, lengths $x+1,x$ become $x,x-1$ and only one
+length is lost, even for $x=1$. Those pairs have already been counted
+in Lemma~\ref{reg}. Given an edge $\{X,Y\}$, put $Z=X\cup Y$. The two
+singletons $Z\setminus X$ and $Z\setminus Y$ recover the unordered
+pair of deleted corners, so there is no multiplicity. The number
+to add for each union is
+\[
+ \binom{A+B}{2}-\max(A-1,0)-\max(B-1,0).
+\]
+For $k=h+1$ in the square family only $(A,B)=(h+1,h+1)$ occurs.
+This gives $\binom{2h+2}{2}-2h=2h^2+h+1$. For $k=h\ge1$ in the
+product family both orders of $(h,h+1)$ occur, giving
+$2[\binom{2h+1}{2}-(2h-1)]=4h^2-2h+2$. These are precisely the losses
+on passing to the next level. At $h=0$ the square loss is one and the
+product family starts in the stable range.
+\end{proof}
+
+\section{What the formal proof checks}
+In Lean 4.33.1, \texttt{Readback.Point} uses pairs of Mathlib
+\texttt{YoungDiagram}s. The set of positive row lengths is obtained
+by removing duplicates from \texttt{rowLens}. The two tagged coordinates
+in the internal model are equivalent to this ordered product.
+\texttt{Readback.Original} states Theorem~\ref{th} and
+\texttt{Readback.original} proves it with no hypotheses.
+\texttt{Readback.labels} checks adjacency equivalence for simultaneous
+one-step lifts on stable levels. The assertion that the same five labels
+can be retained over many levels follows above on paper.
+
+The modules \texttt{Arms}, \texttt{Encode} and \texttt{Rise} represent
+extensions as diagrams, prove the inclusion criterion and transport
+common predecessors. \texttt{Deck} and \texttt{Union} handle intersections
+and unions. \texttt{Summit} through \texttt{Fibres} count ordered pairs
+of deletions after excluding consecutive positions. \texttt{Undirected}
+identifies the two orientations over each unordered edge.
+\texttt{Readback.finite\_edges} justifies finite cardinality, and the
+final differences are in $\mathbb Z$. There is no appeal to an external
+enumeration in the proof.
+
+\paragraph{Contributions and disclosure.}
+Bowen Zuo provided the ideas, decisions and methods and coordinated
+the research. Xiaojuan Luo supervised the research direction.
+AI assisted with writing code and related work. No grant number applies.
+
+\begin{thebibliography}{5}
+\bibitem{E} M. Eucaristo, \emph{When the partition graphs stabilize},
+26 December 2026, \href{https://github.com/Matthew-Eucaristo/math-problems/tree/82acf6bb549fc7f4d48611d720b9f7eaf6f13335/problems/partition-offsets}{math-problems, partition-offsets, commit 82acf6bb54}.
+\bibitem{H} Z. He, \emph{Distances inside maximum-degree fibres of the
+partition graph}, 20 December 2026,
+\href{https://worldresearchstate.com/research/papers/WRS-P011455/v/1/}{WRS-P011455-v1}.
+\bibitem{J} JuryBu, \emph{Lyudogovskiy, Conjecture 6.1}, Lean 4 sources,
+23 December 2026,
+\href{https://github.com/JuryBu/swarm_math/tree/b621e2f29b21565848b9329273eb0908a5eba979/results/69_lyudogovskiy_staircase_conj61_lean4}{swarm\_math, result 69, commit b621e2f29b}.
+\bibitem{L} F. B. Lyudogovskiy, \emph{Degree Maximizers near a Staircase
+in the Partition Graph}, 9 December 2026,
+\href{https://arxiv.org/abs/2612.35794v1}{arXiv:2612.35794v1}.
+\bibitem{S} B. Stone, \emph{The stabilization and exceptional edge jumps
+of partition degree maximizers}, 23 December 2026,
+\href{https://github.com/blakestone-x/math/tree/1a5ff73907beb22aa692b8c997d853f5a03e0374/Combinatorics/Lyudogovskiy-Conjecture6-1-Partition-Graph-Stabilization-Edge-Jumps-1542}{blakestone-x/math, commit 1a5ff73907}.
+\end{thebibliography}
+\end{document}
